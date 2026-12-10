@@ -97,6 +97,13 @@ export const en: Dictionary = {
       'The demos run on free hosting: the first load can take up to a minute, and the sample data resets every few hours.',
     items: [
       {
+        id: 'comanda',
+        title: 'Comanda',
+        status: 'In development',
+        description:
+          'Full-stack self-ordering app for restaurants. Guests scan their table’s QR code, customize their order and track its status in real time.',
+      },
+      {
         id: 'eventflow',
         title: 'EventFlow',
         description:

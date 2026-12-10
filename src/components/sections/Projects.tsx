@@ -4,7 +4,7 @@ import { Container } from '@/components/ui/Container'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { TECH_META } from '@/content/tech'
-import type { ProjectId } from '@/content/types'
+import type { Dictionary, ProjectId } from '@/content/types'
 import { useI18n } from '@/features/i18n/i18n-context'
 import { useTilt } from '@/hooks/useTilt'
 import { cn } from '@/lib/cn'
@@ -14,12 +14,16 @@ const DEMO_BASE_URL = 'https://lautaro-demos.onrender.com'
 
 interface ProjectMeta {
   image: string
-  githubUrl: string
-  demoUrl: string
+  githubUrl?: string
+  demoUrl?: string
   stack: string[]
 }
 
 const PROJECT_META: Record<ProjectId, ProjectMeta> = {
+  comanda: {
+    image: '/projects/comanda-cover.webp',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
+  },
   eventflow: {
     image: '/projects/eventflow-cover.webp',
     githubUrl: 'https://github.com/Lauti04/DAW/tree/master/Projects/EventFlow',
@@ -48,11 +52,7 @@ const PROJECT_META: Record<ProjectId, ProjectMeta> = {
   },
 }
 
-interface ProjectEntry {
-  id: ProjectId
-  title: string
-  description: string
-}
+type ProjectEntry = Dictionary['projects']['items'][number]
 
 /** A small tech chip with the technology's own brand-colored icon. */
 function TechChip({ name }: { name: string }) {
@@ -104,9 +104,16 @@ function ProjectCard({
         />
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6 sm:p-7">
-        <h3 className="text-xl font-semibold tracking-tight text-foreground">
-          {entry.title}
-        </h3>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h3 className="text-xl font-semibold tracking-tight text-foreground">
+            {entry.title}
+          </h3>
+          {entry.status && (
+            <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-medium text-foreground">
+              {entry.status}
+            </span>
+          )}
+        </div>
         <p className="flex-1 text-sm text-muted-foreground">
           {entry.description}
         </p>
@@ -115,30 +122,36 @@ function ProjectCard({
             <TechChip key={item} name={item} />
           ))}
         </div>
-        <div className="mt-1 flex flex-wrap gap-2">
-          <Button
-            href={meta.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            size="sm"
-            variant="primary"
-            aria-label={`${viewDemoLabel}: ${entry.title}`}
-          >
-            <IconExternalLink size={16} className="shrink-0" />
-            {viewDemoLabel}
-          </Button>
-          <Button
-            href={meta.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            size="sm"
-            variant="outline"
-            aria-label={`${viewCodeLabel}: ${entry.title}`}
-          >
-            <IconBrandGithub size={16} className="shrink-0" />
-            {viewCodeLabel}
-          </Button>
-        </div>
+        {(meta.demoUrl || meta.githubUrl) && (
+          <div className="mt-1 flex flex-wrap gap-2">
+            {meta.demoUrl && (
+              <Button
+                href={meta.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                size="sm"
+                variant="primary"
+                aria-label={`${viewDemoLabel}: ${entry.title}`}
+              >
+                <IconExternalLink size={16} className="shrink-0" />
+                {viewDemoLabel}
+              </Button>
+            )}
+            {meta.githubUrl && (
+              <Button
+                href={meta.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                size="sm"
+                variant="outline"
+                aria-label={`${viewCodeLabel}: ${entry.title}`}
+              >
+                <IconBrandGithub size={16} className="shrink-0" />
+                {viewCodeLabel}
+              </Button>
+            )}
+          </div>
+        )}
       </div>
     </article>
   )

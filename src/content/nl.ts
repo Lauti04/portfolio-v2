@@ -96,6 +96,13 @@ export const nl: Dictionary = {
       'De demo\'s draaien op gratis hosting: de eerste keer laden kan tot een minuut duren en de voorbeeldgegevens worden om de paar uur gereset.',
     items: [
       {
+        id: 'comanda',
+        title: 'Comanda',
+        status: 'In ontwikkeling',
+        description:
+          'Full-stackapp voor zelf bestellen in restaurants. Gasten scannen de QR-code van hun tafel, stellen hun bestelling samen en volgen de status in realtime.',
+      },
+      {
         id: 'eventflow',
         title: 'EventFlow',
         description:

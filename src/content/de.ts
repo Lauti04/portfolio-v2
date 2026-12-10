@@ -96,6 +96,13 @@ export const de: Dictionary = {
       'Die Demos laufen auf kostenlosem Hosting: Das erste Laden kann bis zu einer Minute dauern, und die Beispieldaten werden alle paar Stunden zurückgesetzt.',
     items: [
       {
+        id: 'comanda',
+        title: 'Comanda',
+        status: 'In Entwicklung',
+        description:
+          'Full-Stack-Anwendung für die Selbstbestellung im Restaurant. Gäste scannen den QR-Code am Tisch, passen ihre Bestellung an und verfolgen ihren Status in Echtzeit.',
+      },
+      {
         id: 'eventflow',
         title: 'EventFlow',
         description:

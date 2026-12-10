@@ -96,6 +96,13 @@ export const pt: Dictionary = {
       'As demonstrações correm num alojamento gratuito: o primeiro carregamento pode demorar até um minuto e os dados de exemplo são repostos de poucas em poucas horas.',
     items: [
       {
+        id: 'comanda',
+        title: 'Comanda',
+        status: 'Em desenvolvimento',
+        description:
+          'Aplicação full-stack de pedidos autónomos para restaurantes. Os clientes leem o código QR da mesa, personalizam o pedido e acompanham o seu estado em tempo real.',
+      },
+      {
         id: 'eventflow',
         title: 'EventFlow',
         description:
