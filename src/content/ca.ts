@@ -97,6 +97,13 @@ export const ca: Dictionary = {
       'Les demos funcionen en un allotjament gratuït: la primera càrrega pot trigar fins a un minut i les dades d\'exemple es restableixen cada poques hores.',
     items: [
       {
+        id: 'comanda',
+        title: 'Comanda',
+        status: 'En desenvolupament',
+        description:
+          'Aplicació full-stack d’autocomanda per a restaurants. Els clients escanegen el codi QR de la taula, personalitzen la comanda i en segueixen l’estat en temps real.',
+      },
+      {
         id: 'eventflow',
         title: 'EventFlow',
         description:

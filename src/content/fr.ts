@@ -96,6 +96,13 @@ export const fr: Dictionary = {
       'Les démos tournent sur un hébergement gratuit : le premier chargement peut prendre jusqu\'à une minute et les données d\'exemple sont réinitialisées toutes les quelques heures.',
     items: [
       {
+        id: 'comanda',
+        title: 'Comanda',
+        status: 'En développement',
+        description:
+          'Application full-stack de commande en libre-service pour les restaurants. Les clients scannent le QR code de leur table, personnalisent leur commande et suivent son état en temps réel.',
+      },
+      {
         id: 'eventflow',
         title: 'EventFlow',
         description:

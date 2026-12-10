@@ -1,5 +1,6 @@
 /** Closed set of project ids — keeps dictionary items and PROJECT_META in sync. */
 export type ProjectId =
+  | 'comanda'
   | 'eventflow'
   | 'dulceEncanto'
   | 'happyPaws'
@@ -92,6 +93,7 @@ export interface Dictionary {
     items: {
       id: ProjectId
       title: string
+      status?: string
       description: string
     }[]
   }

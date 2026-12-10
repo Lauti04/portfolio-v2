@@ -97,6 +97,13 @@ export const es: Dictionary = {
       'Las demos funcionan en un alojamiento gratuito: la primera carga puede tardar hasta un minuto y los datos de ejemplo se restablecen cada pocas horas.',
     items: [
       {
+        id: 'comanda',
+        title: 'Comanda',
+        status: 'En desarrollo',
+        description:
+          'Aplicación full-stack de autopedido para restaurantes. Los clientes escanean el QR de la mesa, personalizan su pedido y siguen su estado en tiempo real.',
+      },
+      {
         id: 'eventflow',
         title: 'EventFlow',
         description:
